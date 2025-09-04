@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carta Romántica ✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      position: relative;
+      color: white;
+      background: linear-gradient(-45deg, #ff758c, #ff7eb3, #fad0c4, #ffd1ff);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .gallery-container {
+      max-width: 850px;
+      width: 95%;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 25px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(12px);
+      overflow: hidden;
+    }
+
+    .gallery-header {
+      text-align: center;
+      padding: 35px;
+      background: linear-gradient(45deg, #ff758c, #ff7eb3);
+      color: white;
+    }
+
+    .gallery-header h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3em;
+      margin-bottom: 10px;
+    }
+
+    .gallery-header p {
+      font-size: 1.2em;
+      font-style: italic;
+      opacity: 0.95;
+    }
+
+    .carousel-container {
+      position: relative;
+      width: 100%;
+      height: 500px;
+      overflow: hidden;
+    }
+
+    .carousel-track {
+      display: flex;
+      width: 500%;
+      height: 100%;
+      transition: transform 0.8s ease-in-out;
+    }
+
+    .carousel-slide {
+      width: 20%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide-content {
+      position: relative;
+      width: 90%;
+      height: 90%;
+      border-radius: 20px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      text-align: center;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .slide-image {
+      height: 80%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .slide-image img {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 15px;
+      object-fit: cover;
+    }
+
+    .slide-text p {
+      font-size: 1.2em;
+      font-style: italic;
+      color: rgb(15, 10, 10);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s ease 0.3s;
+    }
+
+    .carousel-slide.active .slide-text p {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .carousel-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      font-size: 1.8em;
+      cursor: pointer;
+      transition: 0.3s;
+      z-index: 10;
+      color: white;
+    }
+
+    .carousel-nav:hover {
+      background: rgba(255, 255, 255, 0.4);
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .prev { left: 20px; }
+    .next { right: 20px; }
+
+    .carousel-indicators {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+    }
+
+    .indicator {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .indicator.active {
+      background: #ffb347;
+      transform: scale(1.2);
+    }
+
+    .float {
+      position: absolute;
+      pointer-events: none;
+      animation: floatUp 7s linear infinite;
+      opacity: 0.8;
+      font-size: 24px;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      to { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+    }
+
+    .love-quote {
+      text-align: center;
+      padding: 35px;
+      background: linear-gradient(45deg, #ff758c, #ff7eb3);
+      color: white;
+    }
+
+    .love-quote h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.5em;
+      margin-bottom: 15px;
+    }
+
+    .love-quote p {
+      font-size: 1.3em;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <div class="gallery-container">
+    <div class="gallery-header">
+      <h1>💕 Para el amor de mi vida 💕</h1>
+      <p>Quiero pasar mi vida entera contigo</p>
+    </div>
+
+    <div class="carousel-container" id="carousel">
+      <div class="carousel-track" id="carouselTrack">
+        
+        <div class="carousel-slide active">
+          <div class="slide-content">
+            <div class="slide-image">
+              <img src="https://i.pinimg.com/736x/fa/7f/48/fa7f48173f5d54bbe86f0db305e4a2d7.jpg" alt="Imagen 1">
+            </div>
+            <div class="slide-text">
+              <p> “Quiero despertar cada día contigo y que seas la última persona que vea antes de dormir.”</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <div class="slide-content">
+            <div class="slide-image">
+              <img src="https://i.pinimg.com/736x/4a/f1/a1/4af1a180639d54dc6ed218d196d7d060.jpg" alt="Imagen 2">
+            </div>
+            <div class="slide-text">
+              <p>💖 “Eres mi presente, mi futuro y mi sueño más hermoso… quiero que seas para siempre mi realidad."</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <div class="slide-content">
+            <div class="slide-image">
+              <img src="https://i.pinimg.com/736x/3f/26/32/3f26321b7a6779a8861fd63d7d6ba29b.jpg" alt="Imagen 3">
+            </div>
+            <div class="slide-text">
+              <p>"🌹 Desde que llegaste a mi vida, supe que quería caminar a tu lado hoy, mañana y siempre."</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <div class="slide-content">
+            <div class="slide-image">
+              <img src="https://i.pinimg.com/736x/0a/31/cf/0a31cfc64d5272e8c7d7139507e7d678.jpg" alt="Imagen 4">
+            </div>
+            <div class="slide-text">
+              <p>“ 💕 No necesito buscar más, porque en ti encontré el amor con el que quiero envejecer"</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <div class="slide-content">
+            <div class="slide-image">
+              <img src="https://i.pinimg.com/736x/50/82/9e/50829e6caa2714d119f4d7ff39939262.jpg" alt="Imagen 5">
+            </div>
+            <div class="slide-text">
+              <p>"✨ No quiero un final contigo, quiero un para siempre.”💖"</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="carousel-nav prev" onclick="prevSlide()">‹</button>
+      <button class="carousel-nav next" onclick="nextSlide()">›</button>
+
+      <div class="carousel-indicators">
+        <div class="indicator active" onclick="goToSlide(0)"></div>
+        <div class="indicator" onclick="goToSlide(1)"></div>
+        <div class="indicator" onclick="goToSlide(2)"></div>
+        <div class="indicator" onclick="goToSlide(3)"></div>
+        <div class="indicator" onclick="goToSlide(4)"></div>
+      </div>
+    </div>
+
+    <div class="love-quote">
+      <h2>💝 Mi Promesa</h2>
+      <p>"No quiero un día, ni un mes, ni un año contigo... quiero toda mi vida a tu lado."</p>
+    </div>
+  </div>
+
+  <!-- 🎶 Reproductor oculto -->
+  <audio id="bg-music" loop>
+    <source src="cuatro de septiembre, mi frase si te vas no vuelves.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio.
+  </audio>
+
+  <script>
+    let currentSlide = 0;
+    const totalSlides = 5;
+    const track = document.getElementById('carouselTrack');
+    const slides = document.querySelectorAll('.carousel-slide');
+    const indicators = document.querySelectorAll('.indicator');
+
+    function goToSlide(index) {
+      currentSlide = index;
+      updateCarousel();
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % totalSlides;
+      updateCarousel();
+    }
+
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+      updateCarousel();
+    }
+
+    function updateCarousel() {
+      const offset = -currentSlide * 20;
+      track.style.transform = `translateX(${offset}%)`;
+
+      slides.forEach((slide, index) => {
+        slide.classList.toggle('active', index === currentSlide);
+      });
+
+      indicators.forEach((indicator, index) => {
+        indicator.classList.toggle('active', index === currentSlide);
+      });
+    }
+
+    let autoPlay = setInterval(nextSlide, 5000);
+
+    const container = document.getElementById('carousel');
+    container.addEventListener('mouseenter', () => clearInterval(autoPlay));
+    container.addEventListener('mouseleave', () => {
+      autoPlay = setInterval(nextSlide, 5000);
+    });
+
+    setInterval(createFloat, 2500);
+
+    function createFloat() {
+      const float = document.createElement("div");
+      float.classList.add("float");
+      float.innerHTML = Math.random() > 0.5 ? "❤️" : "🌸";
+      float.style.left = Math.random() * 100 + "vw";
+      float.style.fontSize = Math.random() * 20 + 20 + "px";
+      document.body.appendChild(float);
+
+      setTimeout(() => {
+        float.remove();
+      }, 7000);
+    }
+
+    // 🎵 Reproducir música al primer clic
+    const music = document.getElementById("bg-music");
+    document.body.addEventListener("click", () => {
+      music.play();
+    }, { once: true });
+  </script>
+</body>
+</html>
